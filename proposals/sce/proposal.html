@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Saudi Engineering Landscape — Méridien</title>
+  <style>
+    /* FONTS */
+    @font-face { font-family: 'Ayer Poster Cursive'; font-weight: 900; font-style: italic; src: url('../../fonts/AyerPosterCursive-BlackItalic-Web.woff2') format('woff2'); }
+    @font-face { font-family: 'Ayer Poster Cursive'; font-weight: 700; font-style: italic; src: url('../../fonts/AyerPosterWeb-BoldItalic.woff2') format('woff2'); }
+    @font-face { font-family: 'Druk'; font-weight: 700; font-style: normal; src: url('../../fonts/DrukCondCy-Super.woff2') format('woff2'); }
+    @font-face { font-family: 'Struve'; font-weight: 400; font-style: normal; src: url('../../fonts/Struve-Regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Struve'; font-weight: 500; font-style: normal; src: url('../../fonts/Struve-Medium.woff2') format('woff2'); }
+    @font-face { font-family: 'Struve'; font-weight: 700; font-style: normal; src: url('../../fonts/Struve-Bold.woff2') format('woff2'); }
+    @font-face { font-family: 'Struve'; font-weight: 400; font-style: italic; src: url('../../fonts/Struve-Slanted.woff2') format('woff2'); }
+    @font-face { font-family: 'Martina Plantijn'; font-weight: 400; font-style: normal; src: url('../../fonts/martina-plantijn-regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Martina Plantijn'; font-weight: 400; font-style: italic; src: url('../../fonts/martina-plantijn-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 400; font-style: normal; src: url('../../fonts/SpaceMono-Regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Space Mono'; font-weight: 700; font-style: normal; src: url('../../fonts/SpaceMono-Bold.woff2') format('woff2'); }
+
+    /* TOKENS — from 03-design-system.md */
+    :root {
+      --ff-main:    Struve, sans-serif;
+      --ff-accent:  'Ayer Poster Cursive', cursive;
+      --ff-caption: 'Martina Plantijn', serif;
+      --ff-mono:    'Space Mono', monospace;
+      --ff-cond:    Druk, sans-serif;
+
+      --action-bg:      #61e26b;
+      --action-text:    #000000;
+      --bg-default:     #1e232d;
+      --bg-secondary:   #313a49;
+      --bg-section:     #d34848;
+      --bg-project:     #000000;
+      --text-hero:      #fafafa;
+      --text-primary:   #f5f5f5;
+      --text-secondary: #e6e6e6;
+      --text-muted:     #767676;
+      --sep: color-mix(in srgb, #f5f5f5 10%, transparent);
+
+      /* Typography — desktop px → rem */
+      --fs-h1-hero:     12.9375rem; /* 207px */
+      --lh-h1-hero:      9.8125rem; /* 157px */
+      --fs-h1-article:   2.5rem;    /* 40px  */
+      --lh-h1-article:   2.875rem;  /* 46px  */
+      --fs-h2-main:      1.875rem;  /* 30px  */
+      --lh-h2-main:      2.25rem;   /* 36px  */
+      --fs-h3-card:      1.875rem;  /* 30px  */
+      --lh-h3-card:      2.125rem;  /* 34px  */
+      --fs-body-ext-lg:  2.125rem;  /* 34px  */
+      --lh-body-ext-lg:  2.5rem;    /* 40px  */
+      --fs-body-md:      1.5rem;    /* 24px  */
+      --lh-body-md:      2rem;      /* 32px  */
+      --fs-body-sm:      1.125rem;  /* 18px  */
+      --lh-body-sm:      1.75rem;   /* 28px  */
+      --fs-card-caption: 1.5rem;    /* 24px  */
+      --lh-card-caption: 1.625rem;  /* 26px  */
+      --fs-article-info: 0.875rem;  /* 14px  */
+      --lh-article-info: 1.0625rem; /* 17px  */
+
+      /* Gaps — desktop */
+      --gap-x025: 0.5rem;   /* 8px   */
+      --gap-x05:  1rem;     /* 16px  */
+      --gap-x075: 1.5rem;   /* 24px  */
+      --gap-x1:   2rem;     /* 32px  */
+      --gap-x2:   4rem;     /* 64px  */
+      --gap-x3:   6rem;     /* 96px  */
+      --gap-x4:   8rem;     /* 128px */
+
+      /* Layout */
+      --nav-h:    4.5rem;
+      --px:       10rem;    /* section horizontal padding */
+      --py:        9rem;    /* section vertical padding   */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-main);
+      background: var(--bg-default);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    strong { font-weight: 700; }
+
+    /* ── Typography classes ── */
+    .h1-hero {
+      font-family: var(--ff-accent);
+      font-weight: 900;
+      font-style: italic;
+      font-size: var(--fs-h1-hero);
+      line-height: var(--lh-h1-hero);
+    }
+    .h1-article {
+      font-family: var(--ff-main);
+      font-weight: 700;
+      font-size: var(--fs-h1-article);
+      line-height: var(--lh-h1-article);
+      color: var(--text-hero);
+    }
+    .h2-main {
+      font-family: var(--ff-main);
+      font-weight: 400;
+      font-size: var(--fs-h2-main);
+      line-height: var(--lh-h2-main);
+      color: var(--text-hero);
+    }
+    .h3-card {
+      font-family: var(--ff-main);
+      font-weight: 500;
+      font-size: var(--fs-h3-card);
+      line-height: var(--lh-h3-card);
+    }
+    .body-ext-lg {
+      font-family: var(--ff-main);
+      font-weight: 400;
+      font-size: var(--fs-body-ext-lg);
+      line-height: var(--lh-body-ext-lg);
+    }
+    .body-md {
+      font-family: var(--ff-main);
+      font-weight: 400;
+      font-size: var(--fs-body-md);
+      line-height: var(--lh-body-md);
+      color: var(--text-secondary);
+    }
+    .body-sm {
+      font-family: var(--ff-main);
+      font-weight: 400;
+      font-size: var(--fs-body-sm);
+      line-height: var(--lh-body-sm);
+      color: var(--text-secondary);
+    }
+    .article-info {
+      font-family: var(--ff-mono);
+      font-weight: 400;
+      font-size: var(--fs-article-info);
+      line-height: var(--lh-article-info);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+    .card-caption {
+      font-family: var(--ff-caption);
+      font-weight: 400;
+      font-style: italic;
+      font-size: var(--fs-card-caption);
+      line-height: var(--lh-card-caption);
+    }
+
+    /* paragraph spacing for body-md */
+    .body-md + .body-md { margin-top: 1.625rem; }
+
+    /* ── Logo — Figma node 436:828, exact SVG ── */
+    /* M path + globe, both filled via --fill-0 CSS variable */
+    .logo {
+      display: block;
+      text-decoration: none;
+      --fill-0: #61e26b; /* green on dark */
+    }
+    .logo--on-green { --fill-0: #000000; } /* black on green bg */
+    .logo--on-red   { --fill-0: #ffffff; } /* white on red bg  */
+    .logo svg { height: 36px; width: auto; display: block; }
+
+    /* ── Nav — transparent by default, dark on scroll ── */
+    .nav-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: transparent;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--px);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .nav-menu.nav--scrolled {
+      background: var(--bg-default);
+      border-bottom: 1px solid var(--sep);
+    }
+    .nav-menu.nav--red {
+      background: var(--bg-section);
+      border-bottom: 1px solid rgba(250,250,250,0.15);
+    }
+    .nav-meta {
+      color: rgba(0,0,0,0.4);
+      transition: color 0.25s ease;
+    }
+    .nav--scrolled .nav-meta { color: var(--text-muted); }
+    .nav--red .nav-meta { color: rgba(250,250,250,0.5); }
+
+    /* ── Cover — hero centered, subtitle lower ── */
+    .cover {
+      background: var(--action-bg);
+      color: var(--action-text);
+      min-height: 100svh;
+      padding: var(--nav-h) var(--px) var(--gap-x4);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      text-align: center;
+    }
+    .cover-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover .h1-hero { color: var(--action-text); }
+    /* Subtitle — Martina Plantijn Italic, lower position */
+    .cover-subtitle {
+      font-family: var(--ff-caption);
+      font-weight: 400;
+      font-style: italic;
+      font-size: var(--fs-card-caption);    /* 24px */
+      line-height: var(--lh-card-caption);  /* 26px */
+      color: rgba(0,0,0,0.5);
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+
+    /* ── Content sections (dark bg) ── */
+    .section {
+      background: var(--bg-default);
+      padding: var(--py) var(--px);
+      border-top: 1px solid var(--sep);
+    }
+    .section--alt { background: var(--bg-secondary); }
+
+    /* ── Why Now — full-width layout, 2-col body ── */
+    .section--why-now .section-row {
+      grid-template-columns: 1fr;
+    }
+    .section--why-now .section-tag {
+      padding-top: 0;
+      margin-bottom: var(--gap-x1);
+    }
+    .why-now-cols {
+      column-count: 2;
+      column-gap: var(--gap-x2);
+      column-fill: balance;
+      margin-top: var(--gap-x2);
+    }
+
+    .section-row {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: var(--gap-x2);
+    }
+    .section-tag { padding-top: 0.35rem; }
+    .section-content { }
+    .section-content .h1-article { margin-bottom: var(--gap-x1); } /* 32px — heading to first body paragraph */
+
+    /* ── about-table-line pattern ── */
+    /* ── block-media (node 276:452) — pic=1, aspect 16:9 ── */
+    .media-block { margin-top: var(--gap-x3); }
+    .media-block-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      display: block;
+    }
+    .media-block-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* article-info (Space Mono 14px) is the correct style for image captions per design system */
+    .media-block-caption {
+      margin-top: var(--gap-x025); /* 8px */
+      text-transform: none;        /* override uppercase from article-info for readability */
+      letter-spacing: 0.04em;
+    }
+
+    /* ── about-table-line pattern ── */
+    .about-table { width: 100%; }
+    .abl {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: var(--gap-x2);
+      padding: var(--gap-x1) 0;
+      border-top: 1px solid var(--sep);
+      align-items: start;
+    }
+    .abl:last-child { border-bottom: 1px solid var(--sep); }
+    .abl-label { color: var(--text-muted); }
+    .abl-value { }
+
+    /* Version label V.1 / V.2 / V.3 — Druk, same as scope phase nums */
+    .option-version {
+      display: block;
+      font-family: var(--ff-cond);
+      font-weight: 700;
+      font-size: 9rem;
+      line-height: 0.88;
+      color: var(--text-hero);
+      margin-bottom: var(--gap-x2);
+    }
+
+    /* ── Option blocks (solution section) ── */
+    .option-block {
+      border-top: 1px solid var(--sep);
+      padding-top: var(--gap-x1);   /* 32px */
+      margin-top: var(--gap-x2);    /* 64px between blocks */
+    }
+    .option-block .article-info { margin-bottom: var(--gap-x025); } /* 8px */
+    .option-block .h3-card {
+      color: var(--text-hero);
+      margin-bottom: var(--gap-x1); /* 32px — was 64px */
+    }
+    .option-body-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap-x2);           /* 64px between columns */
+      margin-bottom: var(--gap-x1); /* 32px — was 64px */
+    }
+    .option-block .media-block { margin-top: 0; } /* cancel global gap-x3 */
+
+    /* ── About section — red background (bg-section) ── */
+    #about {
+      background: var(--bg-section);
+      border-top-color: rgba(250,250,250,0.15);
+    }
+    #about .section-tag { color: rgba(250,250,250,0.5); }
+    #about .h1-article { color: var(--text-hero); }
+    #about .body-md { color: rgba(250,250,250,0.85); }
+    #about .body-sm { color: rgba(250,250,250,0.85); }
+    #about .abl { border-top-color: rgba(250,250,250,0.2); }
+    #about .abl:last-child { border-bottom-color: rgba(250,250,250,0.2); }
+    #about .abl-label { color: rgba(250,250,250,0.55); }
+    #about .stat-num { color: var(--text-hero); }
+    #about .stat-lbl { color: rgba(250,250,250,0.55); }
+
+    /* ── Track Record — same red as About, NO border between them ── */
+    #track-record {
+      background: var(--bg-section);
+      border-top: none;   /* flows continuously from About */
+      padding-top: 0;
+    }
+    #track-record .section-tag { color: rgba(250,250,250,0.5); }
+    #track-record .portfolio-entry { border-top-color: rgba(250,250,250,0.2); }
+    #track-record .portfolio-title { color: var(--text-hero); }
+    #track-record .body-md { color: rgba(250,250,250,0.85); }
+    #track-record .portfolio-meta-row { color: rgba(250,250,250,0.5); }
+    #track-record .portfolio-meta-row .val { color: rgba(250,250,250,0.85); }
+    #track-record .portfolio-link { color: var(--text-hero); }
+    #track-record .h1-article { color: var(--text-hero); }
+
+    /* ── Track Record — design system: block-brief + full-width image ── */
+    /* ── block-project-card pattern: image → 2-col below ── */
+    .portfolio-entry { padding-top: 0; border-top: none; }
+    .portfolio-entry + .portfolio-entry {
+      border-top: 1px solid rgba(250,250,250,0.2);
+      padding-top: var(--gap-x3);
+    }
+    .portfolio-img { width: 100%; height: auto; display: block; }
+    .portfolio-below {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: var(--gap-x2);
+      margin-top: var(--gap-x2);
+      margin-bottom: var(--gap-x3);
+    }
+    .portfolio-title {
+      font-family: var(--ff-main);
+      font-weight: 700;
+      font-size: var(--fs-h3-card);
+      line-height: var(--lh-h3-card);
+      color: var(--text-hero);
+      margin-bottom: var(--gap-x2);
+    }
+    .portfolio-metas { display: flex; flex-direction: column; gap: 0.3rem; }
+    .portfolio-meta-row {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      column-gap: var(--gap-x05);
+      font-family: var(--ff-mono);
+      font-size: var(--fs-article-info);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .portfolio-meta-row .val { color: var(--text-secondary); }
+    .portfolio-link {
+      color: var(--action-bg);
+      font-family: var(--ff-mono);
+      font-size: var(--fs-article-info);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+    }
+    .portfolio-link:hover { text-decoration: underline; }
+    @media (max-width: 819px) { .portfolio-below { grid-template-columns: 1fr; } }
+
+    /* ── Scope: 2-col phases + upsell card ── */
+    .scope-phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap-x2);
+      margin-top: var(--gap-x3);
+    }
+    /* Same style as stats block (.stat-num) — Druk 9rem */
+    .scope-phase-num {
+      display: block;
+      font-family: var(--ff-cond);
+      font-weight: 700;
+      font-size: 9rem;
+      line-height: 0.88;
+      color: var(--text-hero);
+      margin-bottom: var(--gap-x1);
+    }
+    .scope-phase .article-info { margin-bottom: var(--gap-x1); }
+    .scope-phase .abl { grid-template-columns: 7rem 1fr; }
+    .upsell-card {
+      background: var(--bg-secondary);
+      border-radius: 1.5rem;
+      padding: var(--gap-x2);
+      margin-top: var(--gap-x3);
+    }
+    .upsell-card .h2-main { margin-bottom: var(--gap-x2); }
+    @media (max-width: 819px) { .scope-phases { grid-template-columns: 1fr; } }
+
+    /* ── Old project cards (keep for mobile fallback) ── */
+    .pcard-img {
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: var(--gap-x05);
+    }
+    .pcard-img-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--gap-x1);
+    }
+    .pcard-img-inner .article-info {
+      color: rgba(250,250,250,0.5);
+      margin-bottom: 0.25rem;
+    }
+    .pcard-img-inner .h3-card { color: var(--text-hero); }
+
+    .pcard--pilgrimage .pcard-img {
+      background: linear-gradient(160deg, #0d1f2f 0%, #0a1520 100%);
+    }
+    .pcard--zain .pcard-img {
+      background: linear-gradient(160deg, #102030 0%, #0c1a28 100%);
+    }
+    .pcard--built .pcard-img {
+      background: linear-gradient(160deg, #2a1818 0%, #1a1010 100%);
+    }
+
+    /* ── Phase blocks ── */
+    .phase-block { margin-bottom: var(--gap-x3); }
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--gap-x1);
+      padding-bottom: var(--gap-x1);
+      border-bottom: 1px solid var(--sep);
+      margin-bottom: var(--gap-x1);
+    }
+    .phase-num {
+      font-family: var(--ff-cond);
+      font-weight: 700;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+    .phase-meta .article-info { margin-bottom: var(--gap-x025); }
+    .phase-meta .h1-article { margin-bottom: 0; }
+
+    /* ── Stats block (summary-block, red bg) ── */
+    .stats-block {
+      background: var(--bg-section);
+      padding: var(--py) var(--px);
+    }
+    .stats-nums {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap-x2);
+    }
+    .stat { }
+    .stat-num {
+      font-family: var(--ff-cond);
+      font-weight: 700;
+      font-size: 9rem;
+      line-height: 0.88;
+      color: var(--text-hero);
+      display: block;
+    }
+    .stat-lbl {
+      font-family: var(--ff-mono);
+      font-size: var(--fs-article-info);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(250,250,250,0.55);
+      margin-top: var(--gap-x025);
+      display: block;
+    }
+    .stats-prose {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-x2);
+    }
+    .stats-prose .body-sm { color: rgba(250,250,250,0.8); }
+
+    /* ── Budget ── */
+    .budget { margin-top: var(--gap-x2); }
+    .brow {
+      display: grid;
+      grid-template-columns: 1fr 8rem 8rem 8rem;
+      gap: var(--gap-x1);
+      padding: var(--gap-x1) 0;
+      border-top: 1px solid var(--sep);
+      align-items: center;
+    }
+    .brow--head { border-top: none; padding-bottom: var(--gap-x05); }
+    .brow--head .article-info { color: var(--text-muted); }
+    .brow--total {
+      background: var(--action-bg);
+      color: var(--action-text);
+      padding: var(--gap-x1);
+      margin-top: var(--gap-x025);
+      border-top: none;
+    }
+    .bamt {
+      font-family: var(--ff-mono);
+      font-size: var(--fs-article-info);
+      color: var(--text-muted);
+      text-align: right;
+      letter-spacing: 0.04em;
+    }
+    .bamt--total {
+      font-family: var(--ff-main);
+      font-weight: 700;
+      font-size: var(--fs-body-md);
+      color: var(--action-text);
+      text-align: right;
+    }
+    .budget-note {
+      margin-top: var(--gap-x1);
+      font-family: var(--ff-mono);
+      font-size: var(--fs-article-info);
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    /* ── Next steps ── */
+    .nstep-row {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: var(--gap-x2);
+      padding: var(--gap-x2) 0;
+      border-top: 1px solid var(--sep);
+      align-items: start;
+    }
+    .nstep-row:last-child { border-bottom: 1px solid var(--sep); }
+    .nstep-num { padding-top: 0.2rem; }
+    .nstep-content h3 {
+      font-family: var(--ff-main);
+      font-weight: 500;
+      font-size: var(--fs-body-md);
+      line-height: var(--lh-body-md);
+      color: var(--text-hero);
+      margin-bottom: var(--gap-x025);
+    }
+
+    /* ── End card (Page – Get in Touch pattern) ── */
+    .end-card {
+      background: var(--action-bg);
+      color: var(--action-text);
+      padding: var(--py) var(--px) 0;
+    }
+    .end-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap-x3);
+      padding-bottom: var(--py);
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+    }
+    .end-headline .h1-hero { color: var(--action-text); }
+    .end-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: var(--gap-x2);
+    }
+    .end-right .body-md { color: rgba(0,0,0,0.7); }
+    .end-contact { display: flex; flex-direction: column; gap: 0.35rem; }
+    .end-contact .article-info { color: rgba(0,0,0,0.45); margin-bottom: 0.2rem; }
+    .end-contact a {
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: var(--fs-article-info);
+      letter-spacing: 0.04em;
+      color: var(--action-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .end-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--gap-x2) 0;
+    }
+    .end-footer .article-info { color: rgba(0,0,0,0.4); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1109px) {
+      :root {
+        --px: 4rem;
+        --py: 6rem;
+        --fs-h1-hero: 9.5625rem;
+        --lh-h1-hero: 7.3125rem;
+      }
+      .section-row { grid-template-columns: 9rem 1fr; }
+      .option-row { grid-template-columns: 3rem 1fr; }
+      .option-outcome { display: none; }
+    }
+
+    @media (max-width: 819px) {
+      :root {
+        --px: 2rem;
+        --py: 4rem;
+        --fs-h1-hero: 6.875rem;
+        --lh-h1-hero: 5.25rem;
+      }
+      .nav-meta { display: none; }
+      .nav-menu { padding: 0 var(--gap-x1); }
+      .section-row { grid-template-columns: 1fr; gap: var(--gap-x1); }
+      .why-now-cols { grid-template-columns: 1fr; }
+      .option-row { grid-template-columns: 2.5rem 1fr; }
+      .option-outcome { display: none; }
+      .project-cards { grid-template-columns: 1fr; }
+      .stats-nums { grid-template-columns: 1fr 1fr; }
+      .stats-prose { grid-template-columns: 1fr; }
+      .end-body { grid-template-columns: 1fr; }
+      .stat-num { font-size: 6rem; }
+    }
+
+    @media (max-width: 599px) {
+      :root { --px: 1.25rem; }
+      .nav-pills .pill:not(.pill--action) { display: none; }
+      .cover-meta { flex-direction: column; gap: var(--gap-x025); }
+      .stats-nums { grid-template-columns: 1fr; }
+      .brow { grid-template-columns: 1fr 7rem; }
+      .brow > :nth-child(2),
+      .brow > :nth-child(3) { display: none; }
+      .brow--total > :nth-child(2),
+      .brow--total > :nth-child(3) { display: none; }
+      .abl { grid-template-columns: 1fr; gap: var(--gap-x025); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-menu">
+  <a href="#" class="logo">
+    <svg preserveAspectRatio="none" height="100%" overflow="visible" viewBox="0 0 95.3526 61.5493" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11.6027 37.9537L9.78978 18.8818L9.35468 11.3401L4.2785 48.9763L5.43876 57.5333L5.36625 57.9684H0L0.0725169 57.5333L2.03047 48.9763L7.17917 10.2523L6.96162 4.01586L7.03414 3.58076H14.866L16.2438 18.3742L16.7514 25.916L19.2895 18.3742L24.8008 3.58076H32.8501L32.7776 4.01586L31.1097 10.3973L25.5259 52.022V57.5333L25.4534 57.9684H16.8964L16.9689 57.5333L18.3468 52.022L23.7855 11.4126L21.1749 18.9543L14.0683 37.9537H11.6027Z" fill="var(--fill-0, #61E26B)"/>
+      <path d="M54.9541 42.7398C56.7504 53.3007 60.8445 60.6877 65.6152 60.6877C70.3859 60.6877 74.48 53.3007 76.2763 42.7398H54.9541ZM93.369 21.8006H79.6253C79.9814 24.7779 80.16 27.7748 80.16 30.7745C80.16 33.7742 79.9814 36.7712 79.6253 39.7485H93.369C95.1502 33.9061 95.1502 27.6429 93.369 21.8006ZM92.2683 18.8092C90.4891 14.6365 87.8077 10.9362 84.4277 7.99024C81.0478 5.04427 77.0588 2.93027 72.7643 1.80928C76.2571 6.83377 78.4693 12.6786 79.1983 18.8092H92.2683ZM53.9793 30.7745C53.9759 33.7742 54.1544 36.7715 54.5137 39.7485H76.7167C77.0759 36.7715 77.2545 33.7742 77.251 30.7745C77.2545 27.7748 77.0759 24.7776 76.7167 21.8006H54.5137C54.1544 24.7776 53.9759 27.7748 53.9793 30.7745ZM72.7643 59.7398C77.0588 58.6186 81.0478 56.5047 84.4277 53.5588C87.8077 50.613 90.4891 46.9127 92.2683 42.7398H79.1983C78.4693 48.8705 76.2571 54.7153 72.7643 59.7398ZM51.0704 30.7745C51.0704 27.7748 51.2489 24.7779 51.605 21.8006H37.8614C36.0803 27.6429 36.0803 33.9061 37.8614 39.7485H51.605C51.2489 36.7712 51.0704 33.7742 51.0704 30.7745ZM38.9621 42.7398C40.7411 46.9127 43.4227 50.613 46.8026 53.5588C50.1825 56.5047 54.1716 58.6186 58.4661 59.7398C54.9732 54.7153 52.7611 48.8705 52.0321 42.7398H38.9621ZM58.4661 1.80928C54.1717 2.93042 50.1826 5.04445 46.8027 7.99042C43.4229 10.9364 40.7412 14.6366 38.9621 18.8092H52.0321C52.7611 12.6786 54.9732 6.83377 58.4661 1.80928ZM76.2763 18.8092C74.48 8.24989 70.3859 0.861326 65.6152 0.861326C60.8445 0.861326 56.7504 8.24989 54.9541 18.8092H76.2763Z" fill="var(--fill-0, #61E26B)"/>
+    </svg>
+  </a>
+  <span class="nav-meta article-info">Saudi Council of Engineers · May 2026</span>
+</nav>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-hero">
+    <h1 class="h1-hero">The Saudi<br>Engineering<br>Landscape</h1>
+  </div>
+  <p class="cover-subtitle">A data edition for the Saudi Council of Engineers — the first reference publication on who Saudi engineers are, how the profession is changing, and what Vision 2030 requires of them.</p>
+</section>
+
+<!-- 01 THE PROBLEM -->
+<section class="section" id="problem">
+  <div class="section-row">
+    <div class="section-tag article-info">01 / Problem</div>
+    <div class="section-content">
+      
+      <p class="body-md">The Saudi Council of Engineers maintains the most comprehensive registry of engineering professionals in Saudi Arabia — hundreds of thousands of licensed engineers across dozens of specializations, disciplines, regions, and career stages. The data is continuously updated, authoritative, and unique.</p>
+      <p class="body-md">But the data doesn't speak publicly.</p>
+      <p class="body-md">There is no reference publication that shows the shape of the Saudi engineering profession: who engineers are today, how the profession is changing, where the gaps are, which disciplines are growing, and how engineering capacity maps to the priorities of Vision 2030. SCE's most valuable strategic asset — its own data — is invisible to policy makers, employers, the engineers themselves, and the public.</p>
+      <p class="body-md">Other organisations fill this gap with estimates, surveys, and fragmented reports. SCE, which holds the authoritative numbers, has no voice in that conversation. This is not a data problem. It is a communication problem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WHY NOW — full-width, 2-col body -->
+<section class="section section--why-now" id="why-now">
+  <div class="section-row">
+    <div class="section-tag article-info">02 / Why Now</div>
+    <div class="section-content">
+      
+      <div class="why-now-cols">
+        <p class="body-md">Saudi Vision 2030 has set specific, measurable targets for the engineering workforce: localization rates, women's participation in STEM and technical professions, the development of new engineering disciplines tied to the diversification agenda — renewable energy, advanced manufacturing, digital infrastructure, AI systems.</p>
+        <p class="body-md">These targets will be assessed at the mid-decade mark. The question is not whether the engineering workforce will be analysed and reported. It will be. The question is whether SCE will define the narrative — or whether others will, using incomplete data.</p>
+        <p class="body-md">A founding edition of the Engineering Landscape, published in 2026, establishes SCE as the reference point for any serious conversation about engineering in Saudi Arabia. It is not a report. It is the record.</p>
+      </div>
+
+      <!-- block-media: pic=1, aspect 16:9 — image via GPT Image 2 / OpenRouter -->
+      <div class="media-block">
+        <div class="media-block-img" id="whynow-image">
+          <img src="assets/whynow-image.png" alt="Saudi construction megasite, aerial view">
+        </div>
+        <p class="article-info media-block-caption">Saudi Arabia, 2025 — The workforce behind the construction boom: measured, licensed, invisible in public data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SOLUTION -->
+<section class="section" id="solution">
+  <div class="section-row">
+    <div class="section-tag article-info">03 / Solution</div>
+    <div class="section-content">
+      <h2 class="h1-article" style="margin-bottom:var(--gap-x1)">The Saudi Engineering Landscape 2026 — a web-based interactive data edition built on SCE's own registry, designed for policy makers, institutional stakeholders, employers, and engineers themselves</h2>
+      <p class="body-md">The edition turns SCE's internal data into a navigable public publication: structured, visual, professionally presented, and citable.</p>
+
+      <!-- Option A — portfolio-entry layout -->
+      <div class="portfolio-entry" id="option-a" style="border-top-color:var(--sep); padding-top:var(--gap-x3)">
+        
+        <div class="media-block-img"></div>
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">The State of Engineering<br>in Saudi Arabia</div>
+          </div>
+          <p class="body-md">A comprehensive snapshot of the profession: registered engineers by discipline, region, specialization, accreditation type, and career stage. The first authoritative public record of who Saudi engineers are and where they work.</p>
+        </div>
+      </div>
+
+      <!-- Option B -->
+      <div class="portfolio-entry" id="option-b" style="border-top-color:var(--sep)">
+        
+        <div class="media-block-img"></div>
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">Engineering<br>Towards 2030</div>
+          </div>
+          <p class="body-md">A forward-looking edition: current capacity mapped against Vision 2030 targets, discipline-by-discipline gap analysis, demand forecasting across priority sectors. Engineered for the policy conversation.</p>
+        </div>
+      </div>
+
+      <!-- Option C -->
+      <div class="portfolio-entry" id="option-c" style="border-top-color:var(--sep)">
+        
+        <div class="media-block-img"></div>
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">The Changing Face<br>of Engineering</div>
+          </div>
+          <p class="body-md">A focused edition on transformation: women's participation in engineering over time, generational composition, the emergence of new disciplines, the shift from traditional to technology-adjacent professions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ABOUT -->
+<section class="section" id="about">
+  <div class="section-row">
+    <div class="section-tag article-info">04 / About</div>
+    <div class="section-content">
+      <h2 class="h1-article" style="margin-bottom:var(--gap-x2)">Méridien is a knowledge design studio. We turn complex datasets and institutional knowledge into interactive publications — web-based editions designed to be read, explored, and cited, not filed away.</h2>
+      <p class="body-md">We work with professional bodies, cultural institutions, and government authorities. Our approach is to build a working first edition that the client can see before committing to full rollout. We don't consult about what the format could look like. We show it.</p>
+
+      <!-- Stats numbers above the table -->
+      <div class="stats-nums" style="margin-top:var(--gap-x3); margin-bottom:var(--gap-x3)">
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-lbl">Editions published</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">6</span>
+          <span class="stat-lbl">Disciplines combined</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-lbl">Institutional clients</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">178°</span>
+          <span class="stat-lbl">Team geography</span>
+        </div>
+      </div>
+
+      <div class="about-table">
+        <div class="abl">
+          <span class="article-info abl-label">Format</span>
+          <span class="body-sm">Web-based interactive edition. Readable on desktop and tablet. Citable, shareable, embeddable.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Data approach</span>
+          <span class="body-sm">Client-provided datasets structured, validated, and editorially framed. SCE's registry is the source of record throughout.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Language</span>
+          <span class="body-sm">English primary. Arabic structural scaffold included — content slots for SCE to populate in a subsequent phase.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 05 TRACK RECORD — inside section-content, aligned with About column -->
+<section class="section" id="track-record">
+  <div class="section-row">
+    <div class="section-tag article-info">05 / Comparable Work</div>
+    <div class="section-content">
+
+      <h2 class="h1-article" style="margin-bottom:var(--gap-x3)">Three editions we've built that are directly relevant to the SCE challenge — turning institutional data into public, navigable, citable publications</h2>
+
+      <!-- Project 1: Ramesses -->
+      <div class="portfolio-entry">
+        <img class="portfolio-img" src="assets/screenshot-ramesses.jpg" alt="Ramesses' Odyssey — Méridien">
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">Ramesses'<br>Odyssey</div>
+            <div class="portfolio-metas">
+              <div class="portfolio-meta-row"><span>Release:</span><span class="val">2025</span></div>
+              <div class="portfolio-meta-row"><span>Client:</span><span class="val">Independent</span></div>
+              <div class="portfolio-meta-row"><span>Link:</span><a href="https://mrdn.world/works/ramesses-odyssey/" class="portfolio-link val" target="_blank">mrdn.world →</a></div>
+            </div>
+          </div>
+          <p class="body-md">An interactive data essay tracing a 3,000-year-old statue through time and institutions — combining original data visualisation, interactive timelines, and editorial storytelling. The visual language and interaction patterns developed here define the format that would underpin the SCE Engineering Landscape.</p>
+        </div>
+      </div>
+
+      <!-- Project 2: Pilgrimage -->
+      <div class="portfolio-entry">
+        <img class="portfolio-img" src="assets/screenshot-pilgrimage.png" alt="The Largest Pilgrimage in Data — Méridien">
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">The Largest<br>Pilgrimage<br>in Data</div>
+            <div class="portfolio-metas">
+              <div class="portfolio-meta-row"><span>Release:</span><span class="val">May 2026</span></div>
+              <div class="portfolio-meta-row"><span>Client:</span><span class="val">Balady Atlas</span></div>
+              <div class="portfolio-meta-row"><span>Link:</span><a href="https://mrdn.world/works/pilgrimage/" class="portfolio-link val" target="_blank">mrdn.world →</a></div>
+            </div>
+          </div>
+          <p class="body-md">A large-scale public data edition on the scale and logistics of Hajj and Umrah — combining data, interactive maps, and editorial storytelling to show how Saudi Arabia manages one of the world's largest recurring human gatherings. Institutional data made publicly navigable for the first time.</p>
+        </div>
+      </div>
+
+      <!-- Project 3: Built Traditions -->
+      <div class="portfolio-entry">
+        <img class="portfolio-img" src="assets/screenshot-built.png" alt="Built Traditions — Méridien">
+        <div class="portfolio-below">
+          <div class="portfolio-left">
+            <div class="portfolio-title">Built<br>Traditions</div>
+            <div class="portfolio-metas">
+              <div class="portfolio-meta-row"><span>Release:</span><span class="val">2026</span></div>
+              <div class="portfolio-meta-row"><span>Client:</span><span class="val">AHS UAE</span></div>
+              <div class="portfolio-meta-row"><span>Link:</span><a href="https://mrdn.world/works/dubai-heritage/" class="portfolio-link val" target="_blank">mrdn.world →</a></div>
+            </div>
+          </div>
+          <p class="body-md">Traditional UAE architecture as a passive climate system — specialist subject matter turned into an interactive data and storytelling edition. Demonstrates Méridien's ability to work with subject-matter experts and produce editorial output that institutions can stand behind publicly.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 06 SCOPE + UPSELL -->
+<section class="section" id="scope">
+  <div class="section-row">
+    <div class="section-tag article-info">06 / Scope</div>
+    <div class="section-content">
+      <h2 class="h1-article" style="margin-bottom:var(--gap-x3)">A structured delivery: editorial alignment first, then design and build. Phase 1 can be signed independently</h2>
+
+      <!-- Two phases side by side -->
+      <div class="scope-phases">
+        <!-- Phase 1 -->
+        <div class="scope-phase">
+          <span class="scope-phase-num">1.</span>
+          <div class="article-info">Weeks 1–2</div>
+          <div class="about-table">
+            <div class="abl">
+              <span class="article-info abl-label">Data audit</span>
+              <span class="body-sm">Structured audit of SCE datasets: engineers registry, disciplines taxonomy, accreditation types, gender and regional data.</span>
+            </div>
+            <div class="abl">
+              <span class="article-info abl-label">Editorial</span>
+              <span class="body-sm">Narrative framework: which story to tell, in which order, with which data. Alignment on editorial option and chapter structure (6–8 chapters).</span>
+            </div>
+            <div class="abl">
+              <span class="article-info abl-label">Deliverables</span>
+              <span class="body-sm">Data specification document · Approved editorial outline · Visual brief and interaction model</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="scope-phase">
+          <span class="scope-phase-num">2.</span>
+          <div class="article-info">Weeks 3–8</div>
+          <div class="about-table">
+            <div class="abl">
+              <span class="article-info abl-label">Design</span>
+              <span class="body-sm">Interactive edition design for desktop and tablet. Data visualisation build: discipline charts, regional maps, trend timelines, gender analytics, specialization treemaps.</span>
+            </div>
+            <div class="abl">
+              <span class="article-info abl-label">Development</span>
+              <span class="body-sm">Taxonomy navigation system · Bilingual structural preparation (English fully developed; Arabic scaffold for SCE to populate) · QA and browser testing.</span>
+            </div>
+            <div class="abl">
+              <span class="article-info abl-label">Deliverables</span>
+              <span class="body-sm">Complete web-based interactive edition · 6–8 data chapters · Arabic structural layer · Technical handover documentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upsell card -->
+      <div class="upsell-card">
+        <h3 class="h2-main">What the edition can become</h3>
+        <div class="about-table">
+          <div class="abl">
+            <span class="article-info abl-label">AI reading assistant</span>
+            <span class="body-sm">Contextual Q&amp;A layer on the data — readers can ask questions, get guided insights.</span>
+          </div>
+          <div class="abl">
+            <span class="article-info abl-label">Immersive storytelling</span>
+            <span class="body-sm">Scroll-driven narrative sequences for flagship chapters.</span>
+          </div>
+          <div class="abl">
+            <span class="article-info abl-label">Annual update pipeline</span>
+            <span class="body-sm">Data ingestion mechanism for annual refreshes without full rebuilds.</span>
+          </div>
+          <div class="abl">
+            <span class="article-info abl-label">Full Arabic editorial</span>
+            <span class="body-sm">Complete Arabic editorial content and fully bilingual edition.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 07 TEAM -->
+<section class="section" id="team">
+  <div class="section-row">
+    <div class="section-tag article-info">07 / Team</div>
+    <div class="section-content">
+      <h2 class="h1-article">The people behind the edition</h2>
+      <div class="about-table">
+        <div class="abl">
+          <span class="article-info abl-label">Editorial lead</span>
+          <span class="body-sm">Narrative structure, chapter framing, data story direction.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Data vis designer</span>
+          <span class="body-sm">Chart design, mapping, interactive graphics.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Front-end developer</span>
+          <span class="body-sm">Web platform build, data integration, browser QA.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Project manager</span>
+          <span class="body-sm">Client liaison, timeline, delivery coordination. Final team composition confirmed at project kick-off.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TIMELINE -->
+<section class="section" id="timeline">
+  <div class="section-row">
+    <div class="section-tag article-info">08 / Timeline</div>
+    <div class="section-content">
+      <h2 class="h1-article">6–8 weeks from confirmed data access</h2>
+      <div class="about-table">
+        <div class="abl">
+          <span class="article-info abl-label">Week 1–2</span>
+          <span class="body-sm">Phase 1: data audit, taxonomy, editorial alignment, approved outline.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Week 3–5</span>
+          <span class="body-sm">Phase 2: design, data visualisation, chapter structure.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Week 6–7</span>
+          <span class="body-sm">Development, data integration, testing.</span>
+        </div>
+        <div class="abl">
+          <span class="article-info abl-label">Week 8</span>
+          <span class="body-sm">Final QA, revisions, handover.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 BUDGET -->
+<section class="section" id="budget">
+  <div class="section-row">
+    <div class="section-tag article-info">09 / Budget</div>
+    <div class="section-content">
+      <h2 class="h1-article">Investment</h2>
+      <div class="budget">
+        <div class="brow brow--head">
+          <span class="article-info"></span>
+          <span class="article-info" style="text-align:right">Phase 1</span>
+          <span class="article-info" style="text-align:right">Phase 2</span>
+          <span class="article-info" style="text-align:right">Total</span>
+        </div>
+        <div class="brow">
+          <span class="body-sm" style="color:var(--text-primary)">Editorial &amp; content strategy</span>
+          <span class="bamt">AED 15,000</span>
+          <span class="bamt">AED 20,000</span>
+          <span class="bamt">AED 35,000</span>
+        </div>
+        <div class="brow">
+          <span class="body-sm" style="color:var(--text-primary)">Design &amp; data visualisation</span>
+          <span class="bamt">—</span>
+          <span class="bamt">AED 55,000</span>
+          <span class="bamt">AED 55,000</span>
+        </div>
+        <div class="brow">
+          <span class="body-sm" style="color:var(--text-primary)">Development &amp; platform</span>
+          <span class="bamt">—</span>
+          <span class="bamt">AED 35,000</span>
+          <span class="bamt">AED 35,000</span>
+        </div>
+        <div class="brow">
+          <span class="body-sm" style="color:var(--text-primary)">Project management</span>
+          <span class="bamt">AED 5,000</span>
+          <span class="bamt">AED 10,000</span>
+          <span class="bamt">AED 15,000</span>
+        </div>
+        <div class="brow brow--total">
+          <span class="body-sm" style="font-weight:700;color:var(--action-text)">Total</span>
+          <span class="bamt--total">AED 20,000</span>
+          <span class="bamt--total">AED 120,000</span>
+          <span class="bamt--total">AED 140,000</span>
+        </div>
+      </div>
+      <p class="budget-note">Pricing is indicative pending data audit. Phase 1 can be contracted separately at AED 20,000.<br>A Made in UAE promotion is available upon discussion for government and quasi-government clients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 NEXT STEPS -->
+<section class="section" id="next-steps">
+  <div class="section-row">
+    <div class="section-tag article-info">10 / Next Steps</div>
+    <div class="section-content">
+      <h2 class="h1-article">How to proceed</h2>
+      <div style="margin-top:var(--gap-x2)">
+        <div class="nstep-row">
+          <span class="article-info nstep-num">01.</span>
+          <div class="nstep-content">
+            <h3>Confirm editorial option</h3>
+            <p class="body-sm">Option A, B, or C — or agree on a combined scope. We can discuss at a 45-minute session with the Vice Chairman's office.</p>
+          </div>
+        </div>
+        <div class="nstep-row">
+          <span class="article-info nstep-num">02.</span>
+          <div class="nstep-content">
+            <h3>Share SCE dataset inventory</h3>
+            <p class="body-sm">A list of available datasets and their current format is sufficient to begin Phase 1 scoping.</p>
+          </div>
+        </div>
+        <div class="nstep-row">
+          <span class="article-info nstep-num">03.</span>
+          <div class="nstep-content">
+            <h3>Agree on start date</h3>
+            <p class="body-sm">We can begin Phase 1 within one week of contract signature.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- END CARD (Page – Get in Touch) -->
+<section class="end-card" id="contact">
+  <div class="end-body">
+    <div class="end-headline">
+      <h2 class="h1-hero">Méridien,<br>let's talk!</h2>
+    </div>
+    <div class="end-right">
+      <p class="body-md">We help turn research, data, and layered ideas into editions that people actually read. If this proposal raises questions, we're ready to discuss.</p>
+      <div class="end-contact">
+        <span class="article-info">Get in touch</span>
+        <a href="mailto:info@mrdn.world">info@mrdn.world</a>
+        <a href="mailto:info@datum.ae">info@datum.ae</a>
+      </div>
+    </div>
+  </div>
+  <div class="end-footer">
+    <a href="#" class="logo logo--on-green">
+      <svg preserveAspectRatio="none" height="100%" overflow="visible" viewBox="0 0 95.3526 61.5493" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.6027 37.9537L9.78978 18.8818L9.35468 11.3401L4.2785 48.9763L5.43876 57.5333L5.36625 57.9684H0L0.0725169 57.5333L2.03047 48.9763L7.17917 10.2523L6.96162 4.01586L7.03414 3.58076H14.866L16.2438 18.3742L16.7514 25.916L19.2895 18.3742L24.8008 3.58076H32.8501L32.7776 4.01586L31.1097 10.3973L25.5259 52.022V57.5333L25.4534 57.9684H16.8964L16.9689 57.5333L18.3468 52.022L23.7855 11.4126L21.1749 18.9543L14.0683 37.9537H11.6027Z" fill="var(--fill-0, #61E26B)"/>
+        <path d="M54.9541 42.7398C56.7504 53.3007 60.8445 60.6877 65.6152 60.6877C70.3859 60.6877 74.48 53.3007 76.2763 42.7398H54.9541ZM93.369 21.8006H79.6253C79.9814 24.7779 80.16 27.7748 80.16 30.7745C80.16 33.7742 79.9814 36.7712 79.6253 39.7485H93.369C95.1502 33.9061 95.1502 27.6429 93.369 21.8006ZM92.2683 18.8092C90.4891 14.6365 87.8077 10.9362 84.4277 7.99024C81.0478 5.04427 77.0588 2.93027 72.7643 1.80928C76.2571 6.83377 78.4693 12.6786 79.1983 18.8092H92.2683ZM53.9793 30.7745C53.9759 33.7742 54.1544 36.7715 54.5137 39.7485H76.7167C77.0759 36.7715 77.2545 33.7742 77.251 30.7745C77.2545 27.7748 77.0759 24.7776 76.7167 21.8006H54.5137C54.1544 24.7776 53.9759 27.7748 53.9793 30.7745ZM72.7643 59.7398C77.0588 58.6186 81.0478 56.5047 84.4277 53.5588C87.8077 50.613 90.4891 46.9127 92.2683 42.7398H79.1983C78.4693 48.8705 76.2571 54.7153 72.7643 59.7398ZM51.0704 30.7745C51.0704 27.7748 51.2489 24.7779 51.605 21.8006H37.8614C36.0803 27.6429 36.0803 33.9061 37.8614 39.7485H51.605C51.2489 36.7712 51.0704 33.7742 51.0704 30.7745ZM38.9621 42.7398C40.7411 46.9127 43.4227 50.613 46.8026 53.5588C50.1825 56.5047 54.1716 58.6186 58.4661 59.7398C54.9732 54.7153 52.7611 48.8705 52.0321 42.7398H38.9621ZM58.4661 1.80928C54.1717 2.93042 50.1826 5.04445 46.8027 7.99042C43.4229 10.9364 40.7412 14.6366 38.9621 18.8092H52.0321C52.7611 12.6786 54.9732 6.83377 58.4661 1.80928ZM76.2763 18.8092C74.48 8.24989 70.3859 0.861326 65.6152 0.861326C60.8445 0.861326 56.7504 8.24989 54.9541 18.8092H76.2763Z" fill="var(--fill-0, #61E26B)"/>
+      </svg>
+    </a>
+    <span class="article-info">datum (Neuzo Twin Tech Ltd) · License No. CL 10516 · DIFC Innovation Hub, Dubai · mrdn.world</span>
+  </div>
+</section>
+
+<script>
+  const nav = document.querySelector('.nav-menu');
+  const logo = nav.querySelector('.logo');
+  const cover = document.querySelector('.cover');
+  const redSections = [document.getElementById('about'), document.getElementById('track-record')];
+  const navH = nav.offsetHeight;
+
+  const onScroll = () => {
+    const pastCover = window.scrollY > cover.offsetHeight * 0.8;
+
+    // Check if nav overlaps any red section
+    const isOverRed = redSections.some(el => {
+      const r = el.getBoundingClientRect();
+      return r.top <= navH && r.bottom >= 0;
+    });
+
+    nav.classList.toggle('nav--scrolled', pastCover && !isOverRed);
+    nav.classList.toggle('nav--red', isOverRed);
+    logo.classList.toggle('logo--on-green', !pastCover);
+    logo.classList.toggle('logo--on-red', isOverRed);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+</body>
+</html>

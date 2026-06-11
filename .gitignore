@@ -1,0 +1,7 @@
+.vercel
+.DS_Store
+.playwright-mcp/
+.firecrawl/
+.claude/
+proposals/**/preview-*.png
+proposals/**/review-*.png
